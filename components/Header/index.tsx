@@ -147,6 +147,23 @@ const Header = () => {
                   Start Survey
                 </Link>
               </li>
+              <li className="pt-2 border-t border-gray-200 dark:border-gray-700">
+                <button
+                  onClick={toggleDarkMode}
+                  className="flex items-center gap-2 py-2 hover:text-primary"
+                  aria-label="Toggle Dark Mode"
+                >
+                  {theme === "dark" ? (
+                    <>
+                      <Sun className="h-5 w-5 text-yellow-500" /> Light mode
+                    </>
+                  ) : (
+                    <>
+                      <Moon className="h-5 w-5 text-blue-500" /> Dark mode
+                    </>
+                  )}
+                </button>
+              </li>
             </ul>
           </div>
         )}
