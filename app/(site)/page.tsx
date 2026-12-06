@@ -15,7 +15,7 @@ const logoUrl =
   "https://blktaxfilestorage.nyc3.cdn.digitaloceanspaces.com/logo/logo-light.svg";
 
 export const metadata: Metadata = {
-  title: "BLK Tax Services | Virtual Tax Preparation Services",
+  title: { absolute: "BLK Tax Services | Virtual Tax Preparation Services" },
   description:
     "BLK Tax Services offers expert virtual tax preparation services designed to make your tax filing simple, fast, stress-free, and reliable.",
   keywords: [

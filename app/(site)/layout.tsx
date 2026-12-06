@@ -1,15 +1,9 @@
-"use client";
-
-import Footer from "@/components/Footer";
-import { CookieConsentBanner } from "@/components/CookieConsentBanner";
-import Header from "@/components/Header";
-import Lines from "@/components/Lines";
-import ScrollToTop from "@/components/ScrollToTop";
-import { ThemeProvider } from "next-themes";
-import React, { useState, useEffect } from "react";
-import "../globals.css";
-import ToasterContext from "../context/ToastContext";
+import type { Metadata } from "next";
+import React from "react";
 import { Inter } from "next/font/google";
+import "../globals.css";
+import SiteShell from "./SiteShell";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -18,46 +12,35 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} | Virtual Tax Preparation Services`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description:
+    "BLK Tax Services offers expert virtual tax preparation, tax planning and business tax services, so filing is simple, fast and stress-free.",
+  applicationName: SITE_NAME,
+  icons: { icon: { url: "/blklogo.svg", type: "image/svg+xml" } },
+  openGraph: {
+    siteName: SITE_NAME,
+    type: "website",
+    locale: "en_US",
+  },
+};
+
+// Server component: the page HTML is rendered on the server so search
+// engines (and visitors on slow connections) get the full content, not an
+// empty <body>. Interactive pieces live in client components below.
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    setIsLoading(false);
-    import("@lottiefiles/lottie-player");
-  }, []);
-
-  if (isLoading) {
-    return (
-      <html lang="en" suppressHydrationWarning>
-        <head>
-          <link rel="icon" href="/blklogo.svg" type="image/svg+xml" />
-        </head>
-        <body className={`${inter.className} bg-white dark:bg-black`}></body>
-      </html>
-    );
-  }
-
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="icon" href="/blklogo.svg" type="image/svg+xml" />
-      </head>
       <body className={`${inter.className} bg-white antialiased dark:bg-black`}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <div className="bg-white dark:bg-[#151A21]">
-            <Lines />
-            <Header />
-            <ToasterContext />
-            {children}
-            <Footer />
-            <CookieConsentBanner />
-            <ScrollToTop />
-          </div>
-        </ThemeProvider>
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );

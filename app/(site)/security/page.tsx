@@ -3,9 +3,11 @@ import Security from "@/components/Security";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Security - Your Data is Safe With Us",
-  description: "Learn how we protect your sensitive financial information with bank-grade encryption and IRS-compliant security protocols.",
-  // other metadata
+  title: "Security: How We Protect Your Data",
+  description:
+    "How BLK Tax Services protects your financial information with encryption and IRS-compliant security practices.",
+  alternates: { canonical: "/security" },
+  openGraph: { url: "/security", title: "Security: How We Protect Your Data", description: "How BLK Tax Services protects your financial information with encryption and IRS-compliant security practices." },
 };
 
 const SecurityPage = () => {

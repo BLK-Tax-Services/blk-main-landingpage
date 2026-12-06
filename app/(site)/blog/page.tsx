@@ -3,9 +3,10 @@ import BlogItem from "@/components/Blog/BlogItem";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Blog Page - BLK",
-  description: "This is Blog page for BLK",
-  // other metadata
+  title: "Blog",
+  description:
+    "Tax tips and news from BLK Tax Services.",
+  robots: { index: false, follow: true },
 };
 
 const BlogPage = async () => {

@@ -6,9 +6,11 @@ import FAQ from "@/components/FAQ";
 import Team from "../../../components/Team/index";
 
 export const metadata: Metadata = {
-  title: "About Us Page - BLK",
-  description: "This is About Us page for BLK",
-  // other metadata
+  title: "About Us",
+  description:
+    "Meet the team behind BLK Tax Services, a virtual tax preparation and planning firm for individuals and small businesses.",
+  alternates: { canonical: "/aboutus" },
+  openGraph: { url: "/aboutus", title: "About Us", description: "Meet the team behind BLK Tax Services, a virtual tax preparation and planning firm for individuals and small businesses." },
 };
 
 const AboutPage = async () => {
