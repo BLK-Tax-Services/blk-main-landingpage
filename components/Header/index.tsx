@@ -88,6 +88,12 @@ const Header = () => {
               </li>
             ))}
           </ul>
+          <a
+            href="https://app.blktaxservices.com"
+            className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary/90"
+          >
+            Client Login
+          </a>
           <button
             onClick={toggleDarkMode}
             className="p-2 rounded-full bg-gray-200 dark:bg-gray-700"
@@ -132,6 +138,14 @@ const Header = () => {
                   )}
                 </li>
               ))}
+              <li>
+                <a
+                  href="https://app.blktaxservices.com"
+                  className="block rounded-md bg-primary px-4 py-2 text-center font-semibold text-white hover:bg-primary/90"
+                >
+                  Client Login
+                </a>
+              </li>
             </ul>
           </div>
         )}
