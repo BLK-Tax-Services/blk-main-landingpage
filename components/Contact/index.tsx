@@ -1,7 +1,7 @@
 "use client";
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Send } from 'lucide-react';
+import { Send, Mail, Clock } from 'lucide-react';
 import toast from 'react-hot-toast';
 import SectionHeader from '../Common/SectionHeader';
 
@@ -64,8 +64,19 @@ const Contact = () => {
           viewport={{ once: true }}
           className="mt-12 text-center"
         >
-          <p className="text-lg text-gray-600 dark:text-gray-400">
-            Fill out the form below and we'll get back to you as soon as possible.
+          <div className="mx-auto flex max-w-2xl flex-col items-center justify-center gap-4 sm:flex-row sm:gap-10">
+            <a
+              href="mailto:info@blktaxservices.com"
+              className="inline-flex items-center gap-2 text-lg font-semibold text-blue-600 hover:text-blue-700 dark:text-blue-400"
+            >
+              <Mail className="h-5 w-5" /> info@blktaxservices.com
+            </a>
+            <span className="inline-flex items-center gap-2 text-lg text-gray-600 dark:text-gray-400">
+              <Clock className="h-5 w-5" /> Email support 24/7
+            </span>
+          </div>
+          <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
+            Email us anytime, or fill out the form below and we'll get back to you as soon as possible.
           </p>
         </motion.div>
 
