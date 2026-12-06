@@ -200,6 +200,13 @@ pre {
   * {
     @apply border-border;
   }
+  html,
+  body {
+    /* Prevent decorative blobs / translateX background animations from
+       bleeding past the viewport on mobile (sections pushed off-screen right). */
+    overflow-x: hidden;
+    max-width: 100%;
+  }
   body {
     @apply bg-background text-foreground;
   }
