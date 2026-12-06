@@ -2,9 +2,10 @@ import { Metadata } from "next";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "Error Page - BLK",
-  description: "This is Error page for blk",
-  // other metadata
+  title: "Page Not Found",
+  description:
+    "This page could not be found.",
+  robots: { index: false, follow: true },
 };
 
 const ErroPage = () => {

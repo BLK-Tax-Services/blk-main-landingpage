@@ -4,9 +4,10 @@ import { Metadata } from "next";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "Blog Details Page - BLK",
-  description: "This is Blog details page for BLK",
-  // other metadata
+  title: "Blog",
+  description:
+    "Tax tips and news from BLK Tax Services.",
+  robots: { index: false, follow: true },
 };
 
 const SingleBlogPage = async () => {
