@@ -54,6 +54,19 @@ const documentItems = [
     "Estate or Trust (Schedule K-1)"
 ];
 
+// Deduction and credit documents. Keys match the survey fields on the backend;
+// the three 1098 forms are priced at the Form 1098 rate in the quote.
+const deductionItems = [
+    { key: "form1098", label: "Mortgage interest (1098)" },
+    { key: "form1098T", label: "Tuition (1098-T)" },
+    { key: "form1098E", label: "Student loan interest (1098-E)" },
+    { key: "form1095A", label: "Marketplace health insurance (1095-A)" },
+    { key: "childcareReceipts", label: "Childcare receipts" },
+    { key: "charitableReceipts", label: "Charitable donation receipts" }
+] as const;
+
+type DeductionKey = (typeof deductionItems)[number]["key"];
+
 const marriageOptions = ["Single", "Head of Household", "Married Filing Jointly", "Married Filing Separately", "Qualifying Widow"];
 
 const documentKeyMapping: Record<number, string> = { 
@@ -83,6 +96,7 @@ const SurveyForm = () => {
     const [currentStep, setCurrentStep] = useState(1);
     const [businessMethod, setBusinessMethod] = useState("");
     const [documentCounts, setDocumentCounts] = useState<Record<number, number>>({});
+    const [deductionCounts, setDeductionCounts] = useState<Partial<Record<DeductionKey, number>>>({});
     const [formData, setFormData] = useState<FormData>({ fullName: "", email: "", phone: "" });
     const [marriageStatus, setMarriageStatus] = useState<string>("");
     const [childrenCount, setChildrenCount] = useState<number>(0);
@@ -100,7 +114,9 @@ const SurveyForm = () => {
     const validateStep = () => {
         const newErrors: Errors = {};
         if (currentStep === 1) {
-            const totalDocuments = Object.values(documentCounts).reduce((acc, val) => acc + val, 0);
+            const totalDocuments =
+                Object.values(documentCounts).reduce((acc, val) => acc + val, 0) +
+                Object.values(deductionCounts).reduce((acc, val) => acc + (val || 0), 0);
             if (totalDocuments === 0 && !otherIncomeChecked) newErrors.documents = "Please select at least one document type or check 'Other'.";
         }
         if (currentStep === 2 && !businessMethod) newErrors.businessMethod = "Please select a business method.";
@@ -129,6 +145,10 @@ const SurveyForm = () => {
     const handleBackStep = () => setCurrentStep((prev) => Math.max(prev - 1, 1));
     const handleIncrement = (index: number) => { setDocumentCounts((prev) => ({ ...prev, [index]: (prev[index] || 0) + 1 })); setErrors((prev) => ({ ...prev, documents: undefined })); };
     const handleDecrement = (index: number) => { setDocumentCounts((prev) => ({ ...prev, [index]: Math.max((prev[index] || 0) - 1, 0) })); };
+    const handleDeductionChange = (key: DeductionKey, delta: number) => {
+        setDeductionCounts((prev) => ({ ...prev, [key]: Math.max((prev[key] || 0) + delta, 0) }));
+        if (delta > 0) setErrors((prev) => ({ ...prev, documents: undefined }));
+    };
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => { const { name, value } = e.target; setFormData((prev) => ({ ...prev, [name]: value })); setErrors((prev) => ({ ...prev, [name]: undefined })); };
     
     const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -210,6 +230,11 @@ const SurveyForm = () => {
             }
         });
     
+        // Deduction and credit document counts.
+        deductionItems.forEach(({ key }) => {
+            data[key] = deductionCounts[key] || 0;
+        });
+
         // STEP 3: Ensure all other required numeric fields exist and are set to 0.
         // This loop guarantees the payload matches the backend's validation rules.
         allNumericFields.forEach(field => {
@@ -306,6 +331,20 @@ const SurveyForm = () => {
                                             <button type="button" onClick={() => handleDecrement(index)} className="p-2 rounded-full text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"><FaMinus /></button>
                                             <span className="w-10 text-center font-semibold text-gray-900 dark:text-white">{documentCounts[index] || 0}</span>
                                             <button type="button" onClick={() => handleIncrement(index)} className="p-2 rounded-full text-blue-600 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors"><FaPlus /></button>
+                                        </div>
+                                    </div>
+                                ))}
+                                <div className="md:col-span-2 pt-4">
+                                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Deductions and credits</h3>
+                                    <p className="text-sm text-gray-500 dark:text-gray-400">Forms and receipts that can lower your taxes. Include any you have.</p>
+                                </div>
+                                {deductionItems.map(({ key, label }) => (
+                                    <div key={key} className="flex items-center justify-between p-2 rounded-lg transition-colors hover:bg-gray-100 dark:hover:bg-gray-800">
+                                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{label}</span>
+                                        <div className="flex items-center">
+                                            <button type="button" aria-label={`Remove one ${label}`} onClick={() => handleDeductionChange(key, -1)} className="p-2 rounded-full text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"><FaMinus /></button>
+                                            <span className="w-10 text-center font-semibold text-gray-900 dark:text-white">{deductionCounts[key] || 0}</span>
+                                            <button type="button" aria-label={`Add one ${label}`} onClick={() => handleDeductionChange(key, 1)} className="p-2 rounded-full text-blue-600 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors"><FaPlus /></button>
                                         </div>
                                     </div>
                                 ))}
