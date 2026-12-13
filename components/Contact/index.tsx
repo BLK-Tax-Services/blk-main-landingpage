@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Send } from 'lucide-react';
 import toast from 'react-hot-toast';
 import SectionHeader from '../Common/SectionHeader';
+import { getRecaptchaToken } from '@/lib/recaptcha';
 
 const Contact = () => {
   const [formData, setFormData] = React.useState({
@@ -12,6 +13,7 @@ const Contact = () => {
     subject: '',
     phone: '',
     message: '',
+    website: '', // honeypot, hidden from people
   });
   const [isSubmitting, setIsSubmitting] = React.useState(false);
 
@@ -28,13 +30,15 @@ const Contact = () => {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, recaptchaToken: await getRecaptchaToken('contact') }),
       });
 
       if (response.ok) {
         toast.success('Message sent successfully! We\'ll get back to you soon.');
-        setFormData({ fullName: '', email: '', subject: '', phone: '', message: '' });
+        setFormData({ fullName: '', email: '', subject: '', phone: '', message: '', website: '' });
       } else {
+        const err = await response.json().catch(() => ({}));
+        if (err?.error) { toast.error(err.error); return; }
         throw new Error('Failed to send message');
       }
     } catch (error) {
@@ -78,6 +82,9 @@ const Contact = () => {
           className="mt-12 mx-auto max-w-2xl rounded-2xl bg-white p-8 shadow-xl dark:bg-gray-800 sm:p-12"
         >
           <form onSubmit={handleSendMessage} className="space-y-6">
+            <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+              <label>Leave this field empty<input type="text" name="website" tabIndex={-1} autoComplete="off" value={formData.website} onChange={handleChange} /></label>
+            </div>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <input
                 type="text"
