@@ -69,6 +69,11 @@ jobs:
             ENVEOF
             chmod 600 .env
 
+            # The upload overwrites files but never deletes, so Next.js kept serving
+            # pages from the previous build out of its on-disk route cache (new titles
+            # and links did not appear after the 2026-12-13 deploy). Start clean.
+            rm -rf .next/server/route-cache .next/cache/fetch-cache
+
             echo "🛑 Stopping old PM2 process and freeing port 3000..."
             pm2 stop landing 2>/dev/null || true
             pm2 delete landing 2>/dev/null || true
