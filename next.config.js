@@ -2,6 +2,26 @@
 
 const nextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
+
+  // Baseline security headers. The CSP only sets directives that cannot break
+  // scripts or styles (framing, base URI, plugins, form targets); a full
+  // script-src policy would need nonces for Next's inline bootstrap.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'" },
+        ],
+      },
+    ];
+  },
   output: "standalone",
 
   // Image optimization
