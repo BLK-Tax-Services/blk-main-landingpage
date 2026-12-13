@@ -3,8 +3,8 @@ import Contact from "@/components/Contact";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact US Page BLK",
-  description: "This is Contact Us page for BLK",
+  title: "Contact Us | BLK Tax Services",
+  description: "Questions about your taxes or our service? Send us a message and the BLK Tax Services team will get back to you.",
   // other metadata
 };
 

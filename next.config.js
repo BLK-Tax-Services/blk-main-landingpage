@@ -7,6 +7,11 @@ const nextConfig = {
   // Baseline security headers. The CSP only sets directives that cannot break
   // scripts or styles (framing, base URI, plugins, form targets); a full
   // script-src policy would need nonces for Next's inline bootstrap.
+  // Browsers request /favicon.ico by default; it 404'd on every page.
+  async rewrites() {
+    return [{ source: "/favicon.ico", destination: "/blklogo.svg" }];
+  },
+
   async headers() {
     return [
       {
