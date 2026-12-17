@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ToastContainer, toast } from "react-toastify";
+import { getRecaptchaToken } from "@/lib/recaptcha";
 
 // --- START: Icon components (replaces react-icons) ---
 const FaUser = (props) => <svg {...props} stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 448 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4z"></path></svg>;
@@ -81,6 +82,13 @@ const documentKeyMapping: Record<number, string> = {
 
 const SurveyForm = () => {
     const [currentStep, setCurrentStep] = useState(1);
+    // Each step is a new screen; without this the next step opened scrolled
+    // to wherever the previous one ended (often the bottom on phones).
+    const firstRender = React.useRef(true);
+    useEffect(() => {
+        if (firstRender.current) { firstRender.current = false; return; }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, [currentStep]);
     const [businessMethod, setBusinessMethod] = useState("");
     const [documentCounts, setDocumentCounts] = useState<Record<number, number>>({});
     const [formData, setFormData] = useState<FormData>({ fullName: "", email: "", phone: "" });
@@ -223,6 +231,8 @@ const SurveyForm = () => {
         }
 
         try {
+            // The backend checks this token (action "create_survey").
+            data.recaptchaToken = await getRecaptchaToken("create_survey");
             const response = await fetch(`${process.env.NEXT_PUBLIC_APP_URL}/initialSurvey`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
@@ -303,9 +313,9 @@ const SurveyForm = () => {
                                     <div key={index} className="flex items-center justify-between p-2 rounded-lg transition-colors hover:bg-gray-100 dark:hover:bg-gray-800">
                                         <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{item}</span>
                                         <div className="flex items-center">
-                                            <button type="button" onClick={() => handleDecrement(index)} className="p-2 rounded-full text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"><FaMinus /></button>
+                                            <button type="button" aria-label={`Remove one ${item}`} onClick={() => handleDecrement(index)} className="p-2 rounded-full text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"><FaMinus /></button>
                                             <span className="w-10 text-center font-semibold text-gray-900 dark:text-white">{documentCounts[index] || 0}</span>
-                                            <button type="button" onClick={() => handleIncrement(index)} className="p-2 rounded-full text-blue-600 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors"><FaPlus /></button>
+                                            <button type="button" aria-label={`Add one ${item}`} onClick={() => handleIncrement(index)} className="p-2 rounded-full text-blue-600 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors"><FaPlus /></button>
                                         </div>
                                     </div>
                                 ))}
@@ -344,7 +354,7 @@ const SurveyForm = () => {
                             <h2 className="text-2xl sm:text-3xl font-bold text-center text-gray-900 dark:text-white mb-2">How would you like to pay for your tax preparation?</h2>
                             <p className="text-center text-gray-500 dark:text-gray-400 mb-8">Don’t worry! We will not charge you until your return is complete.</p>
                             {errors.businessMethod && <p className="text-center text-red-500 mb-4">{errors.businessMethod}</p>}
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+                            <div role="radiogroup" aria-label="How would you like to pay?" className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
                                 <UserTypeCard icon={FaDollarSign} title="Invoice" description="Pay securely via a credit/debit card after your return is completed" selected={businessMethod === 'invoice'} onClick={() => setBusinessMethod('invoice')} />
                                 <UserTypeCard icon={FaDollarSign} title="Pay by Refund" description="Your refund will be deposited into a temporary bank account, and our fees will be deducted from it" selected={businessMethod === 'refund'} onClick={() => setBusinessMethod('refund')} />
                             </div>
@@ -372,9 +382,9 @@ const SurveyForm = () => {
                                     <div className="flex items-center justify-between">
                                         <label className="font-medium text-gray-800 dark:text-gray-200">Children / Dependents</label>
                                         <div className="flex items-center">
-                                            <button type="button" onClick={handleChildrenDecrement} className="p-2 rounded-full text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"><FaMinus /></button>
+                                            <button type="button" aria-label="Remove a dependent" onClick={handleChildrenDecrement} className="p-2 rounded-full text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"><FaMinus /></button>
                                             <span className="w-10 text-center font-semibold text-gray-900 dark:text-white">{childrenCount}</span>
-                                            <button type="button" onClick={handleChildrenIncrement} className="p-2 rounded-full text-blue-600 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors"><FaPlus /></button>
+                                            <button type="button" aria-label="Add a dependent" onClick={handleChildrenIncrement} className="p-2 rounded-full text-blue-600 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors"><FaPlus /></button>
                                         </div>
                                     </div>
                                 </div>
@@ -449,7 +459,7 @@ const SurveyForm = () => {
 };
 
 const UserTypeCard = ({ icon: Icon, title, description, selected, onClick }) => (
-    <div onClick={onClick} className={`relative p-6 rounded-xl border-2 cursor-pointer transition-all duration-300 text-center ${selected ? 'border-blue-600 bg-blue-50 dark:bg-blue-900/20' : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'}`}>
+    <div role="radio" aria-checked={!!selected} tabIndex={0} onClick={onClick} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); } }} className={`relative p-6 rounded-xl border-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 transition-all duration-300 text-center ${selected ? 'border-blue-600 bg-blue-50 dark:bg-blue-900/20' : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'}`}>
         <div className={`mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full ${selected ? 'bg-blue-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-blue-600'}`}><Icon className="text-3xl" /></div>
         <h3 className="text-lg font-bold text-gray-900 dark:text-white">{title}</h3>
         <p className="text-sm text-gray-500 dark:text-gray-400">{description}</p>
