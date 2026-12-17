@@ -12,6 +12,11 @@ const nextConfig = {
     return [{ source: "/favicon.ico", destination: "/blklogo.svg" }];
   },
 
+  // The old placeholder details page now lives at dynamic /blog/[slug] routes.
+  async redirects() {
+    return [{ source: "/blog/blog-details", destination: "/blog", permanent: true }];
+  },
+
   async headers() {
     return [
       {
