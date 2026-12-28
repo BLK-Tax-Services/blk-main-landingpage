@@ -20,7 +20,7 @@ export default function FunFact() {
         </div>
 
         {/* Stats Grid */}
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-2">
           {/* Card 1 */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
@@ -47,20 +47,6 @@ export default function FunFact() {
               15+ Yrs
             </div>
             <p className="mt-2 text-gray-600 dark:text-gray-400">Experience in Tax Industry</p>
-          </motion.div>
-
-          {/* Card 3 */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.3 }}
-            viewport={{ once: true }}
-            className="group rounded-xl border border-gray-200 bg-white/70 p-8 text-center shadow-lg backdrop-blur-sm transition-transform duration-300 hover:-translate-y-1 dark:border-white/10 dark:bg-white/10"
-          >
-            <div className="text-5xl font-bold text-gray-900 transition-colors duration-300 group-hover:text-blue-500 dark:text-white">
-              $5M+
-            </div>
-            <p className="mt-2 text-gray-600 dark:text-gray-400">Refunded to our Clients</p>
           </motion.div>
         </div>
       </div>
