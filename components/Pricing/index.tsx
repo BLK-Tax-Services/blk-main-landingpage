@@ -67,7 +67,7 @@ const PricingCard = ({ plan }) => {
                 ))}
             </ul>
             <Link
-                href="/contactus"
+                href="/survey"
                 className={cn(
                     "mt-8 block w-full rounded-md px-4 py-3 text-center font-semibold transition-colors",
                     plan.isPopular

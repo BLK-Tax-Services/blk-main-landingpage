@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 // Updated lucide-react imports
-import { Instagram, Linkedin, ShieldCheckIcon, BadgeCheckIcon } from "lucide-react";
+import { Instagram, Linkedin, ShieldCheckIcon, BadgeCheckIcon, Mail, Clock } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -36,6 +36,18 @@ const Footer = () => {
             <p className="max-w-xs text-gray-600 dark:text-gray-400">
               Maximize your returns from the comfort of your office or couch!
             </p>
+            <ul className="mt-6 space-y-3 text-gray-600 dark:text-gray-400">
+              <li className="flex items-center gap-x-2">
+                <Mail className="h-4 w-4 flex-shrink-0" />
+                <a href="mailto:info@blktaxservices.com" className="transition-colors hover:text-primary">
+                  info@blktaxservices.com
+                </a>
+              </li>
+              <li className="flex items-center gap-x-2">
+                <Clock className="h-4 w-4 flex-shrink-0" />
+                <span>Hours: 24/7 by email</span>
+              </li>
+            </ul>
           </motion.div>
 
           <motion.div
