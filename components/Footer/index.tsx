@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 // Updated lucide-react imports
 import { Instagram, Linkedin, ShieldCheckIcon, BadgeCheckIcon } from "lucide-react";
+import { SiStripe } from "react-icons/si";
 
 const Footer = () => {
   return (
@@ -97,7 +98,7 @@ const Footer = () => {
 
         {/* Footer Bottom Section */}
         <div className="flex flex-col-reverse items-center justify-between gap-y-4 py-8 md:flex-row">
-          <div className="flex items-center gap-x-8">
+          <div className="flex flex-col items-center gap-x-8 gap-y-3 md:flex-row md:flex-wrap">
             <p className="text-sm text-gray-500 dark:text-gray-400">
               &copy; {new Date().getFullYear()} BLK. All rights reserved
             </p>
@@ -114,7 +115,7 @@ const Footer = () => {
               </span>
             </div>
             <div className="flex items-center gap-x-3">
-                <Image src="https://js.stripe.com/v3/fingerprinted/img/visa-729c2183c5ce752675685a9b83f3e132.svg" width="30" height="30" alt="Stripe" />
+              <SiStripe className="h-5 w-5 shrink-0 text-[#635BFF]" aria-hidden="true" />
               <span className="text-sm text-gray-500 dark:text-gray-400">
                 Secure Payments by Stripe
               </span>
