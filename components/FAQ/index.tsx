@@ -12,7 +12,7 @@ const FAQ = () => {
   };
 
   return (
-    <section className="bg-white py-20 dark:bg-black sm:py-24">
+    <section id="faq" className="scroll-mt-24 bg-white py-20 dark:bg-black sm:py-24">
       <div className="mx-auto max-w-screen-xl px-4 md:px-8">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-20">
           <motion.div
@@ -38,7 +38,7 @@ const FAQ = () => {
             transition={{ duration: 0.7 }}
             viewport={{ once: true }}
           >
-            <div className="rounded-lg bg-white dark:bg-blacksection">
+            <div className="rounded-xl bg-white dark:bg-gray-900">
               {faqData.map((faq) => (
                 <FAQItem
                   key={faq.id}

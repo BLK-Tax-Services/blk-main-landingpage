@@ -1,7 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
 import { ArrowRight, TrendingUp, ShieldCheck, Clock } from "lucide-react";
-import { BackgroundBeams } from "@/components/ui/background-beams";
 
 // Animation variants
 const containerVariants = {
@@ -45,9 +44,9 @@ const cardVariants = {
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-white dark:bg-black">
-      {/* Background Beams Effect */}
-      <BackgroundBeams className="opacity-40 dark:opacity-60" />
-      
+      {/* Lightweight CSS-only gradient background */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(59,130,246,0.08),transparent)] dark:bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(59,130,246,0.15),transparent)]" />
+
       <div className="relative z-10 mx-auto max-w-7xl px-4 pt-24 pb-16 text-center sm:pt-32 sm:pb-20">
         <motion.div
           variants={containerVariants}
@@ -81,10 +80,10 @@ export default function Hero() {
           
           <motion.div
             variants={itemVariants}
-            className="mt-10 flex items-center justify-center gap-4"
+            className="mt-10 flex flex-wrap items-center justify-center gap-4"
           >
             <a
-              href="/contactus"
+              href="/survey"
               className="group inline-flex items-center justify-center rounded-lg bg-blue-600 px-8 py-3 text-lg font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-blue-700 shadow-lg hover:shadow-blue-500/30"
             >
               Get Started
@@ -92,7 +91,7 @@ export default function Hero() {
             </a>
             <a
               href="#features"
-              className="inline-flex items-center justify-center rounded-lg px-8 py-3 text-lg font-semibold text-gray-700 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+              className="inline-flex items-center justify-center rounded-lg border border-gray-300 px-8 py-3 text-lg font-semibold text-gray-700 transition-all duration-300 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800"
             >
               Learn More
             </a>

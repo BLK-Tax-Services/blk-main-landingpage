@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 // Updated lucide-react imports
 import { Instagram, Linkedin, ShieldCheckIcon, BadgeCheckIcon } from "lucide-react";
+import { SiStripe } from "react-icons/si";
 
 const Footer = () => {
   return (
@@ -62,8 +63,9 @@ const Footer = () => {
             <h4 className="mb-4 font-semibold text-gray-900 dark:text-white">Support</h4>
             <ul className="space-y-3">
               <li><Link href="/contactus" className="text-gray-600 transition-colors hover:text-primary dark:text-gray-400">Contact Us</Link></li>
-              <li><Link href="/faq" className="text-gray-600 transition-colors hover:text-primary dark:text-gray-400">FAQ</Link></li>
+              <li><Link href="/#faq" className="text-gray-600 transition-colors hover:text-primary dark:text-gray-400">FAQ</Link></li>
               <li><Link href="/privacy" className="text-gray-600 transition-colors hover:text-primary dark:text-gray-400">Privacy Policy</Link></li>
+              <li><Link href="/terms" className="text-gray-600 transition-colors hover:text-primary dark:text-gray-400">Terms of Service</Link></li>
             </ul>
           </motion.div>
 
@@ -96,7 +98,7 @@ const Footer = () => {
 
         {/* Footer Bottom Section */}
         <div className="flex flex-col-reverse items-center justify-between gap-y-4 py-8 md:flex-row">
-          <div className="flex items-center gap-x-8">
+          <div className="flex flex-col items-center gap-x-8 gap-y-3 md:flex-row md:flex-wrap">
             <p className="text-sm text-gray-500 dark:text-gray-400">
               &copy; {new Date().getFullYear()} BLK. All rights reserved
             </p>
@@ -113,7 +115,7 @@ const Footer = () => {
               </span>
             </div>
             <div className="flex items-center gap-x-3">
-                <Image src="https://js.stripe.com/v3/fingerprinted/img/visa-729c2183c5ce752675685a9b83f3e132.svg" width="30" height="30" alt="Stripe" />
+              <SiStripe className="h-5 w-5 shrink-0 text-[#635BFF]" aria-hidden="true" />
               <span className="text-sm text-gray-500 dark:text-gray-400">
                 Secure Payments by Stripe
               </span>
